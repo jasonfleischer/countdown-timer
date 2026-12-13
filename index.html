@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Timer</title>
+  <meta name="description" content="A minimalist countdown timer with a gong.">
+  <meta name="theme-color" content="#0e0f12">
+  <meta name="color-scheme" content="dark">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Timer">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app" id="app" data-state="idle">
+
+    <section class="dial" aria-label="Timer">
+      <svg class="ring" viewBox="0 0 100 100" aria-hidden="true">
+        <circle class="ring-track" cx="50" cy="50" r="46"/>
+        <circle class="ring-fg" id="ring-fg" cx="50" cy="50" r="46" pathLength="1"/>
+      </svg>
+      <div class="readout">
+        <div class="time" id="time" role="timer" aria-live="off">25:00</div>
+        <div class="hint" id="hint">&nbsp;</div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="controls">
+        <button class="btn round" id="dec" type="button" aria-label="Minus 1 minute" title="−1 min (↓)">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12"/></svg>
+        </button>
+        <button class="btn round main" id="toggle" type="button" aria-label="Play" title="Play / Pause (Space)">
+          <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+          <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13M16 5.5v13"/></svg>
+        </button>
+        <button class="btn round" id="inc" type="button" aria-label="Plus 1 minute" title="+1 min (↑)">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12M12 6v12"/></svg>
+        </button>
+      </div>
+
+      <div class="presets" role="group" aria-label="Presets">
+        <button class="btn pill" type="button" data-min="5">5 min</button>
+        <button class="btn pill" type="button" data-min="10">10 min</button>
+        <button class="btn pill" type="button" data-min="25">25 min</button>
+      </div>
+    </section>
+
+    <footer class="foot">
+      <a class="kofi" href="https://ko-fi.com/jasonfleischer" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h13v6a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5zM16 9.5h1.5a2.5 2.5 0 0 1 0 5H16M6 3.5v1.5M9.5 3.5v1.5M13 3.5v1.5"/></svg>
+        Support on Ko-fi
+      </a>
+    </footer>
+
+    <div class="ringing-note" id="ringing-note" aria-hidden="true">Tap anywhere to stop</div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
