@@ -139,7 +139,7 @@
   }
   async function showNotification() {
     if (!('Notification' in window) || Notification.permission !== 'granted') return;
-    const opts = { body: 'Tap to stop the gong.', tag: 'timer-done', requireInteraction: true, icon: 'icon-192.png', badge: 'icon-192.png' };
+    const opts = { body: 'Tap to stop the timer.', tag: 'timer-done', requireInteraction: true, icon: 'icon-192.png', badge: 'icon-192.png' };
     try {
       const reg = 'serviceWorker' in navigator ? await navigator.serviceWorker.getRegistration() : null;
       if (reg) await reg.showNotification("Time's up", opts);
